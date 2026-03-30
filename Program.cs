@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 
+
 namespace MyFirstApp
 {
     // Represent a single to-do item
@@ -45,10 +46,14 @@ namespace MyFirstApp
                 switch (cmd)
                 {
                     case "add":
+
                         if (string.IsNullOrEmpty(arg))
                         {
                             Console.Write("Task text: ");
                             arg = Console.ReadLine() ?? string.Empty;
+                            DbManager db = new DbManager();
+                            db.AddTodo(arg.Trim()); // <-- use arg instead of taskTitle
+
                         }
                         if (!string.IsNullOrWhiteSpace(arg))
                         {
@@ -59,20 +64,23 @@ namespace MyFirstApp
                         break;
 
                     case "list":
-                        if (tasks.Count == 0)
-                        {
-                            Console.WriteLine("No tasks.");
-                        }
-                        else
-                        {
-                            for (int i = 0; i < tasks.Count; i++)
-                            {
-                                var t = tasks[i];
-                                var mark = t.Done ? "[x]" : "[ ]";
-                                Console.WriteLine($"{i + 1}. {mark} {t.Title}");
-                            }
-                        }
-                        break;
+{
+    var db = new DbManager();
+    var dbTasks = db.GetTodos();
+
+    if (dbTasks.Count == 0)
+    {
+        Console.WriteLine("No tasks found! Add something first.");
+    }
+    else
+    {
+        foreach (string task in dbTasks)
+        {
+            Console.WriteLine(task);
+        }
+    }
+}
+break;
 
                     case "done":
                         if (int.TryParse(arg, out var idx1) && idx1 >= 1 && idx1 <= tasks.Count)

@@ -7,11 +7,15 @@
       "RelativeMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|c:\\users\\fujitsu\\source\\repos\\myfirstapp\\myfirstapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
-      "RelativeMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|solutionrelative:myfirstapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fujitsu\\OneDrive\\\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A\\MyFirstApp\\todos.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fujitsu\\OneDrive\\\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A\\MyFirstApp\\todos.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|c:\\users\\fujitsu\\source\\repos\\myfirstapp\\dbmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|solutionrelative:dbmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|c:\\users\\fujitsu\\source\\repos\\myfirstapp\\myfirstapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{581A8C9E-6C7C-3F6B-55D3-19AFBC861F13}|MyFirstApp.csproj|solutionrelative:myfirstapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -21,11 +25,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "MyFirstApp",
               "DocumentMoniker": "C:\\Users\\Fujitsu\\source\\repos\\MyFirstApp\\MyFirstApp.csproj",
               "RelativeDocumentMoniker": "MyFirstApp.csproj",
@@ -39,6 +43,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "DbManager.cs",
+              "DocumentMoniker": "C:\\Users\\Fujitsu\\source\\repos\\MyFirstApp\\DbManager.cs",
+              "RelativeDocumentMoniker": "DbManager.cs",
+              "ToolTip": "C:\\Users\\Fujitsu\\source\\repos\\MyFirstApp\\DbManager.cs",
+              "RelativeToolTip": "DbManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T10:00:30.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "todos.json",
               "DocumentMoniker": "C:\\Users\\Fujitsu\\OneDrive\\\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A\\MyFirstApp\\todos.json",
               "RelativeDocumentMoniker": "..\\..\\..\\OneDrive\\\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A\\MyFirstApp\\todos.json",
@@ -57,7 +74,7 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\Fujitsu\\source\\repos\\MyFirstApp\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAwwA0AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAApwEEAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-26T19:10:25.034Z",
               "EditorCaption": ""
