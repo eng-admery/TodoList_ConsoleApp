@@ -1,0 +1,192 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+
+// Simple English To-Do List Console App
+// This program stores tasks persistently in a JSON file under Documents/MyFirstApp/todos.json
+
+// Ensure console uses UTF-8 so text displays correctly on different systems
+Console.OutputEncoding = Encoding.UTF8;
+Console.InputEncoding = Encoding.UTF8;
+
+// Prepare data directory and file path in the user's Documents folder
+// This makes the storage persistent across runs and not temporary in memory
+string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "MyFirstApp");
+Directory.CreateDirectory(dataDir); // creates folder if it doesn't exist
+string dataFile = Path.Combine(dataDir, "todos.json");
+
+// TaskItem represents a single to-do item with a Title and Done flag
+// The class is serializable by System.Text.Json
+class TaskItem
+{
+    // The text/title of the task
+    public string Title { get; set; } = string.Empty;
+    // Whether the task is completed
+    public bool Done { get; set; } = false;
+}
+
+// LoadTasks reads the JSON file from disk and deserializes it into a list of TaskItem.
+// If the file does not exist or deserialization fails, it returns an empty list to avoid crashing.
+List<TaskItem> LoadTasks()
+{
+    try
+    {
+        if (!File.Exists(dataFile)) return new List<TaskItem>();
+        var json = File.ReadAllText(dataFile, Encoding.UTF8);
+        return JsonSerializer.Deserialize<List<TaskItem>>(json) ?? new List<TaskItem>();
+    }
+    catch
+    {
+        // If something goes wrong, return an empty list and allow the program to continue
+        return new List<TaskItem>();
+    }
+}
+
+// SaveTasks serializes the in-memory list to a pretty-printed JSON file using UTF-8 encoding.
+// Exceptions are caught and reported so the application doesn't crash on file errors.
+void SaveTasks(List<TaskItem> tasks)
+{
+    try
+    {
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        var json = JsonSerializer.Serialize(tasks, options);
+        File.WriteAllText(dataFile, json, Encoding.UTF8);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error saving tasks: {ex.Message}");
+    }
+}
+
+// Load existing tasks at startup so previous data is available
+var tasks = LoadTasks();
+
+// ShowHelp prints the available commands and a short description for each
+void ShowHelp()
+{
+    Console.WriteLine("Commands:");
+    Console.WriteLine(" add <text>    - Add a new task (or just type 'add' to be prompted)");
+    Console.WriteLine(" list          - List all tasks with index and status");
+    Console.WriteLine(" done <num>    - Mark task number <num> as done");
+    Console.WriteLine(" remove <num>  - Remove task number <num>");
+    Console.WriteLine(" clear         - Remove all tasks");
+    Console.WriteLine(" save          - Save tasks to disk now");
+    Console.WriteLine(" help          - Show this help");
+    Console.WriteLine(" exit          - Save and exit the application");
+}
+
+// Intro message showing where the data will be stored
+Console.WriteLine("Simple To-Do List (English)");
+Console.WriteLine($"Data file: {dataFile}");
+Console.WriteLine("Type 'help' to see commands.");
+
+// Main REPL loop: read-eval-print until the user exits the program
+while (true)
+{
+    Console.Write("> "); // prompt
+    var line = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(line)) continue;
+
+    // Split input into a command and optional argument (only the first space separates)
+    var parts = line.Trim().Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+    var cmd = parts[0].ToLowerInvariant();
+    var arg = parts.Length > 1 ? parts[1].Trim() : string.Empty;
+
+    switch (cmd)
+    {
+        case "add":
+            // If no text provided, prompt the user for the task text
+            if (string.IsNullOrEmpty(arg))
+            {
+                Console.Write("Task text: ");
+                arg = Console.ReadLine() ?? string.Empty;
+            }
+            if (!string.IsNullOrWhiteSpace(arg))
+            {
+                tasks.Add(new TaskItem { Title = arg.Trim(), Done = false });
+                SaveTasks(tasks); // save immediately so data is persistent across crashes
+                Console.WriteLine("Task added.");
+            }
+            break;
+
+        case "list":
+            // List all tasks with index and done status
+            if (tasks.Count == 0)
+            {
+                Console.WriteLine("No tasks.");
+            }
+            else
+            {
+                for (int i = 0; i < tasks.Count; i++)
+                {
+                    var t = tasks[i];
+                    var mark = t.Done ? "[x]" : "[ ]";
+                    Console.WriteLine($"{i + 1}. {mark} {t.Title}");
+                }
+            }
+            break;
+
+        case "done":
+            // Parse the task number and mark as done if valid
+            if (int.TryParse(arg, out var idx1) && idx1 >= 1 && idx1 <= tasks.Count)
+            {
+                tasks[idx1 - 1].Done = true;
+                SaveTasks(tasks);
+                Console.WriteLine("Marked as done.");
+            }
+            else
+            {
+                Console.WriteLine("Please specify a valid task number.");
+            }
+            break;
+
+        case "remove":
+            // Parse the task number and remove the task if valid
+            if (int.TryParse(arg, out var idx2) && idx2 >= 1 && idx2 <= tasks.Count)
+            {
+                tasks.RemoveAt(idx2 - 1);
+                SaveTasks(tasks);
+                Console.WriteLine("Task removed.");
+            }
+            else
+            {
+                Console.WriteLine("Please specify a valid task number.");
+            }
+            break;
+
+        case "clear":
+            // Ask for confirmation before clearing all tasks
+            Console.Write("Are you sure you want to remove all tasks? (y/N): ");
+            var confirm = Console.ReadLine();
+            if (!string.IsNullOrEmpty(confirm) && confirm.Trim().ToLowerInvariant().StartsWith("y"))
+            {
+                tasks.Clear();
+                SaveTasks(tasks);
+                Console.WriteLine("All tasks removed.");
+            }
+            else Console.WriteLine("Aborted.");
+            break;
+
+        case "save":
+            // Explicit save triggered by user
+            SaveTasks(tasks);
+            Console.WriteLine("Saved.");
+            break;
+
+        case "help":
+            ShowHelp();
+            break;
+
+        case "exit":
+            // Save before exit to ensure no changes are lost
+            SaveTasks(tasks);
+            Console.WriteLine("Goodbye.");
+            return;
+
+        default:
+            Console.WriteLine("Unknown command. Type 'help' to see available commands.");
+            break;
+    }
+}

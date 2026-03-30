@@ -1,0 +1,58 @@
+﻿using System;
+using System.Globalization;
+
+// Simple console calculator: add and subtract two numbers (Arabic prompts)
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding = System.Text.Encoding.UTF8;
+
+double ReadNumber(string prompt)
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        var input = Console.ReadLine()?.Trim();
+        if (string.IsNullOrEmpty(input)) continue;
+        // Accept both comma and dot as decimal separator
+        input = input.Replace(',', '.');
+        if (double.TryParse(input, NumberStyles.Number, CultureInfo.InvariantCulture, out var value))
+            return value;
+        Console.WriteLine("قيمة غير صحيحة. حاول مرة أخرى.");
+    }
+}
+while (true) { 
+    double a = ReadNumber("ادخل الرقم الأول: ");
+double b = ReadNumber("ادخل الرقم الثاني: ");
+double sum = a + b;
+double diff = a - b;
+Console.WriteLine(" exit للخروج او ماذا تريد؟ (اكتب sum للجمع أو diff للطرح)");
+
+// هون خزنا الجواب بمتغير اسمه choice
+string choice = Console.ReadLine()?.Trim().ToLower();
+
+// هون بقارن المتغير اللي خزناه
+if (choice == "sum")
+{
+Console.WriteLine($"الجمع: {sum}");
+}
+else if (choice == "diff")
+{
+Console.WriteLine($"الطرح: {diff}");
+}
+    else if (choice == "exit")
+    {
+        break; // هادي بتكسر الحلقة وتطلع برا
+    }
+    else
+{
+Console.WriteLine("اختيار غير صحيح!");
+}}
+{   
+
+    
+
+Console.WriteLine();
+
+Console.WriteLine();
+Console.WriteLine("اضغط أي زر للخروج...");
+Console.ReadKey(true);
+}

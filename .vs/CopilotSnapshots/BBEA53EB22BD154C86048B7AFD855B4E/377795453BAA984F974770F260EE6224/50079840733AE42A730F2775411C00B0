@@ -1,0 +1,18 @@
+﻿using System;
+
+// Simple console app: ask for name and print a greeting in Arabic
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+Console.Write("ما اسمك؟ ");
+string? name = Console.ReadLine()?.Trim();
+
+while (string.IsNullOrEmpty(name))
+{
+    Console.Write("لم تدخل اسمًا. من فضلك اكتب اسمك: ");
+    name = Console.ReadLine()?.Trim();
+}
+
+Console.WriteLine();
+Console.WriteLine($"مرحباً يا {name}! أهلاً وسهلاً بك.");
+Console.WriteLine("اضغط أي زر للخروج...");
+Console.ReadKey(true);
